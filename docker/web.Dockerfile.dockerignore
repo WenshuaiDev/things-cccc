@@ -1,7 +1,0 @@
-*
-!web/
-!gen/ts/
-web/node_modules/
-web/.pnpm-store/
-web/dist/
-web/.env*
