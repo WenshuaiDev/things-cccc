@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package health.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "things-cccc/gen/go/health/v1;healthv1";
+
+service HealthService {
+  rpc Check(CheckRequest) returns (CheckResponse) {
+    option (google.api.http) = {get: "/api/health"};
+  }
+}
+
+message CheckRequest {}
+
+message CheckResponse {
+  string status = 1;
+  string service = 2;
+  // Current server time in RFC 3339 format.
+  string time = 3;
+}
